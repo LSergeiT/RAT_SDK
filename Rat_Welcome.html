@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redict IDE - Welcome</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(45deg, #000, #111, #222, #000);
+            background-size: 300% 300%;
+            animation: neonPulse 8s ease-in-out infinite;
+            position: relative;
+            color: #00ff00;
+            cursor: none;
+            letter-spacing: 1px;
+            box-sizing: border-box;
+        }
+
+        @keyframes neonPulse {
+            0%, 100% { background-position: 0% 50%; filter: hue-rotate(0deg); }
+            50% { background-position: 100% 50%; filter: hue-rotate(90deg); }
+        }
+
+        .frame-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 3px solid #00ff00;
+            border-radius: 17px;
+            box-shadow: 0 0 5px #00ff00, inset 0 0 5px rgba(0, 255, 0, 0.05);
+            box-sizing: border-box;
+            z-index: 5;
+        }
+
+        .content {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            padding: 23px;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #canvas {
+            position: absolute;
+            top: 23px;
+            left: 23px;
+            width: calc(100% - 46px);
+            height: calc(100% - 46px);
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .floating-text {
+            position: absolute;
+            font-size: 1.2em;
+            color: rgba(0, 255, 0, 0.7);
+            text-shadow: 0 0 2px #00ff00;
+            pointer-events: none;
+            animation: float 10s ease-in-out infinite;
+            letter-spacing: 1px;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .floating-text:nth-child(1) { top: 10%; left: 70%; animation-delay: 0s; }
+        .floating-text:nth-child(2) { top: 20%; right: 10%; animation-delay: 3s; }
+        .floating-text:nth-child(3) { bottom: 20%; left: 10%; animation-delay: 6s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .welcome-container {
+            text-align: center;
+            z-index: 1;
+            position: relative;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 40px;
+            border: 2px solid #00ff00;
+            border-radius: 10px;
+            box-shadow: 0 0 5px #00ff00;
+            animation: glow 3s ease-in-out infinite alternate;
+            max-width: 600px;
+        }
+
+        @keyframes glow {
+            0% { box-shadow: 0 0 5px #00ff00; }
+            100% { box-shadow: 0 0 10px #00ff00; }
+        }
+
+        h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            text-shadow: 0 0 3px #00ff00;
+            animation: flicker 4s infinite;
+            letter-spacing: 3px;
+            opacity: 1;
+            transition: opacity 1s;
+        }
+
+        @keyframes flicker {
+            0%, 95% { opacity: 1; }
+            96%, 100% { opacity: 0.98; }
+        }
+
+        .glitch {
+            animation: flicker 0.1s infinite;
+        }
+
+        p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            text-shadow: 0 0 2px #00ff00;
+            letter-spacing: 1px;
+            opacity: 0;
+            transition: opacity 1s;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 100px;
+            opacity: 0;
+            transition: opacity 1s;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1em;
+            font-family: inherit;
+            border: 1px solid #00ff00;
+            border-radius: 5px;
+            background: transparent;
+            color: #00ff00;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 3px rgba(0, 255, 0, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .background-info {
+            position: absolute;
+            font-size: 0.9em;
+            color: rgba(0, 255, 0, 0.05);
+            text-shadow: 0 0 2px #00ff00;
+            pointer-events: none;
+            z-index: 0;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .background-info:nth-of-type(1) {
+            top: 20px;
+            left: 20px;
+        }
+
+        .background-info:nth-of-type(2) {
+            top: 20px;
+            right: 100px;
+        }
+
+        .background-info:nth-of-type(3) {
+            bottom: 20px;
+            left: 20px;
+        }
+
+        .background-info:nth-of-type(4) {
+            bottom: 20px;
+            right: 20px;
+        }
+
+        .background-info:nth-of-type(5) {
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+        }
+
+        .background-info:nth-of-type(6) {
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2.5em; }
+            p { font-size: 1em; }
+            .buttons { flex-direction: column; }
+            .background-info { font-size: 0.8em; }
+        }
+    </style>
+</head>
+<body>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <div class="frame-wrapper">
+        <div class="content">
+            <canvas id="canvas"></canvas>
+            <div class="floating-text">
+                01010011<br>
+                01000101<br>
+                01010010<br>
+                01001100<br>
+                01000101<br>
+                01010110
+            </div>
+            <div class="floating-text">
+                01010011<br>
+                01000101<br>
+                01010010<br>
+                01001100<br>
+                01000101<br>
+                01010110
+            </div>
+            <div class="background-info">
+                <br>Viteckey<br>SSKD 5.15.2
+            </div>
+            <div class="background-info">
+                RaT SDK 1.0.0
+            </div>
+            <div class="background-info">
+                GPLv3 License
+            </div>
+            <div class="background-info">
+                v1.0.0
+            </div>
+            <div class="welcome-container">
+                <h1 id="title"></h1>
+                <p id="subtitle">RaT SDK - rat service management platform.</p>
+                <div class="buttons" id="buttons">
+                    <button id="launchRat">запустить RaT</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+
+        function updateCanvasSize() {
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+        }
+
+        updateCanvasSize();
+        window.addEventListener('resize', updateCanvasSize);
+
+        let trailPositions = [];
+        const trailLength = 10;
+        let lastMoveTime = 0;
+
+        const particles = [];
+        for (let i = 0; i < 5; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                dx: (Math.random() - 0.5) * 2,
+                dy: (Math.random() - 0.5) * 2,
+            });
+        }
+
+        let isDragging = false;
+        let gridOffsetX = 0;
+        let gridOffsetY = 0;
+        const cellSize = 50;
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.strokeStyle = 'rgba(0, 255, 0, 0.1)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            for (let x = gridOffsetX % cellSize; x < canvas.width; x += cellSize) {
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, canvas.height);
+            }
+            for (let y = gridOffsetY % cellSize; y < canvas.height; y += cellSize) {
+                ctx.moveTo(0, y);
+                ctx.lineTo(canvas.width, y);
+            }
+            ctx.stroke();
+            
+            gridOffsetX += 0.2;
+            gridOffsetY += 0.1;
+            
+            particles.forEach(p => {
+                p.x += p.dx;
+                p.y += p.dy;
+                if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+                ctx.fillStyle = '#00ff00';
+                ctx.fillRect(p.x - 2, p.y - 2, 4, 4);
+            });
+            
+            if (!isDragging) {
+                const now = Date.now();
+                let trailOpacityTime = now - lastMoveTime;
+                let fadeFactor = Math.max(0, (1500 - trailOpacityTime) / 1500);
+                trailPositions.forEach((pos, index) => {
+                    const alpha = (trailLength - index) / trailLength * fadeFactor;
+                    if (alpha > 0) {
+                        ctx.fillStyle = `rgba(0, 255, 0, ${alpha})`;
+                        ctx.fillRect(pos.x - 5, pos.y - 5, 10, 10);
+                    }
+                });
+                trailPositions = trailPositions.slice(0, trailLength);
+            }
+
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        function updateTrail(x, y) {
+            trailPositions.unshift({ x: x, y: y });
+            lastMoveTime = Date.now();
+        }
+
+        function setDragging(dragging) {
+            isDragging = dragging;
+        }
+
+        document.addEventListener('mousemove', (e) => {
+            if (!isDragging) {
+                const rect = canvas.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                updateTrail(x, y);
+            }
+        });
+
+        const title = document.getElementById('title');
+        const subtitle = document.getElementById('subtitle');
+        const buttons = document.getElementById('buttons');
+        const fullTitle = "RAT SDK";
+        let titleIndex = 0;
+        let titleDelay = 100;
+        let lagCounter = 0;
+
+        function getRandomChar() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_-=+[]{}|;:,.<>?';
+            return chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+
+        function typeTitle() {
+            if (titleIndex < fullTitle.length) {
+                const shouldGlitch = Math.random() < 0.7;
+                const shouldLag = Math.random() < 0.2;
+                const shouldBigLag = lagCounter >= 5 && Math.random() < 0.5;
+                let delayNext = titleDelay;
+
+                if (shouldBigLag) {
+                    lagCounter = 0;
+                    setTimeout(() => {
+                        typeTitle();
+                    }, Math.random() * 1000 + 1000);
+                } else if (shouldGlitch) {
+                    title.classList.add('glitch');
+                    title.textContent += fullTitle[titleIndex];
+                    setTimeout(() => {
+                        title.textContent = title.textContent.slice(0, -1) + getRandomChar();
+                        setTimeout(() => {
+                            title.textContent = title.textContent.slice(0, -1) + getRandomChar();
+                            setTimeout(() => {
+                                title.textContent = title.textContent.slice(0, -1) + getRandomChar();
+                                setTimeout(() => {
+                                    title.textContent = title.textContent.slice(0, -1) + fullTitle[titleIndex];
+                                    title.classList.remove('glitch');
+                                    titleIndex++;
+                                    lagCounter++;
+                                    setTimeout(typeTitle, delayNext);
+                                }, 50);
+                            }, 50);
+                        }, 50);
+                    }, 1);
+                } else if (shouldLag) {
+                    delayNext = Math.random() * 650 + 150;
+                    title.textContent += fullTitle[titleIndex];
+                    titleIndex++;
+                    lagCounter++;
+                    setTimeout(typeTitle, delayNext);
+                } else {
+                    title.textContent += fullTitle[titleIndex];
+                    titleIndex++;
+                    lagCounter++;
+                    setTimeout(typeTitle, delayNext);
+                }
+            } else {
+                setTimeout(() => {
+                    subtitle.style.opacity = '1';
+                    setTimeout(() => {
+                        buttons.style.opacity = '1';
+                    }, 500);
+                }, 500);
+            }
+        }
+
+        setTimeout(typeTitle, 500);
+
+        function applyGlitchEffect(button) {
+            const originalText = button.textContent;
+            button.addEventListener('mouseenter', () => {
+                button.classList.add('glitch');
+                let glitchCount = 0;
+                const maxGlitches = 15;
+                const glitchInterval = setInterval(() => {
+                    const currentText = originalText.split('');
+                    for (let i = 0; i < currentText.length; i++) {
+                        if (Math.random() < 0.5) {
+                            currentText[i] = getRandomChar();
+                        }
+                    }
+                    button.textContent = currentText.join('');
+                    glitchCount++;
+                    if (glitchCount >= maxGlitches) {
+                        clearInterval(glitchInterval);
+                        button.textContent = originalText;
+                        button.classList.remove('glitch');
+                    }
+                }, 20);
+            });
+            button.addEventListener('mouseleave', () => {
+                button.textContent = originalText;
+                button.classList.remove('glitch');
+            });
+        }
+
+        applyGlitchEffect(document.getElementById('launchRat'));
+
+        document.getElementById('launchRat').onclick = function() {
+            // Для Telegram Mini App: отправить данные боту или просто вызвать что-то
+            if (window.Telegram && window.Telegram.WebApp) {
+                window.Telegram.WebApp.sendData(JSON.stringify({ action: 'launch_rat' }));
+            } else {
+                alert("Функция запуска RaT активирована! (Внешнее взаимодействие с Telegram)");
+            }
+        };
+
+        // Адаптация под Telegram Mini App: скрыть границы, если необходимо
+        if (window.Telegram && window.Telegram.WebApp) {
+            window.Telegram.WebApp.expand(); // Развернуть на полный экран
+            window.Telegram.WebApp.setBackgroundColor('transparent'); // Или настройте цвет фона
+        }
+    </script>
+</body>
+</html>
